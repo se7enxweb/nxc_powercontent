@@ -18,3 +18,5 @@ Tutorials
 Changes
 -------
 See [CHANGELOG.md](CHANGELOG.md).
+
+**Official status:** Officially Deprecated for Exponential 6 (replaced by se7enxweb/powercontent).
