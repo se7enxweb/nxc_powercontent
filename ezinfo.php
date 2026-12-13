@@ -9,7 +9,7 @@ class nxc_powercontentInfo {
 	public static function info() {
 		return array(
 			'Name'      => 'NXC Powercontent',
-			'Version'   => '1.4.9',
+			'Version'   => '1.4.10',
 			'Official status'   => 'Deprecated',
 			'Replaced by'   => 'se7enxweb/powercontent',
 			'Author'    => '7x / SD / NXC International SA',
