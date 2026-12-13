@@ -3,6 +3,19 @@
 All notable changes to nxc_powercontent from 1.4.7 on. Earlier releases are described on
 <https://github.com/se7enxweb/nxc_powercontent/releases>.
 
+## 1.4.10 (2026-12-13)
+
+- Removed: `modules/content/ezcontentfunctioncollection.php` and `modules/content/ezcontentoperationcollection.php`,
+  copies of the kernel's `eZContentFunctionCollection` and `eZContentOperationCollection` taken from the 2024
+  kernel. They defined no method of their own; the autoload generator mapped them as kernel class overrides, and on
+  Exponential 6.0.15 they lacked methods the kernel calls (`fetchAssignedNodes`, `classFilterType`,
+  `publishWithoutNotification`, `auditPublished` and others), so a site that allows kernel overrides failed after
+  the upgrade. The module's `operation_definition.php` already names the kernel's own file
+  (`kernel/content/ezcontentoperationcollection.php`), and `classes/powercontent.php` calls
+  `eZContentOperationCollection::moveNode()`, which the kernel's class has; both now use the kernel's class.
+- Updated: `ezinfo.php` and `extension.xml` state 1.4.10. The extension stays deprecated in favour of
+  `se7enxweb/powercontent`.
+
 ## 1.4.7 (2026-11-14)
 
 - Updated: Pull request #3 (Marco-JAC) is merged: `eZContentFunctionCollection::fetchRelatedObjects()`
